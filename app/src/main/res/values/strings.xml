@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">1920 QC</string>
+    <string name="fotograf_cekim">Proje Fotoğrafı Çek</string>
+    <string name="kaynak_muh">Kaynak Mühendisi Uygulamaları</string>
+    <string name="isiGirdisi">Isı Girdisi Hesapla</string>
+    <string name="kronometre">Kronometre</string>
+    <string name="projeNumarasi">Klasörünü Oluşturmak İstediğiniz Proje Numarası Giriniz...</string>
+    <string name="projeKlasoruOlustur">Proje Klasörünü Oluşturun</string>
+    <string name="projeSecin">Fotoğraf Çekmek İstediğiniz Projeyi Aşağıdaki Listeden Seçiniz</string>
+    <string name="basliksplash">1920 QC</string>
+    <string name="aciklamasplash">Created by ATT®</string>
+    <string name="kayitol_login">Kayıt ol</string>
+    <string name="kayitol_buton">Kayıt ol</string>
+    <string name="guncelle_buton">Bilgilerimi Güncelle</string>
+    <string name="open">Open</string>
+    <string name="close">Close</string>
+</resources>

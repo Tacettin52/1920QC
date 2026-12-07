@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Konum ve LOCAL_MAC_ADDRESS izinleri kaldırıldı: uygulamada kullanılmıyordu
+         (LOCAL_MAC_ADDRESS zaten sadece sistem uygulamalarına verilir). -->
+    <!-- Play Store uyumu: MANAGE_EXTERNAL_STORAGE ve READ_EXTERNAL_STORAGE kaldırıldı.
+         Fotoğraflar uygulamaya ait klasörde tutuluyor, galeri kopyaları MediaStore ile ekleniyor.
+         WRITE_EXTERNAL_STORAGE sadece Android 9 (API 28) için galeri kopyası yazarken gerekiyor. -->
+    <uses-feature android:name="android.hardware.camera.any" />
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/welding"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/welding"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.1920QC"
+        tools:targetApi="31">
+        <activity
+            android:name=".Toleranslar.en13920.Tolerans13920a"
+            android:exported="false" />
+        <activity
+            android:name=".FotografCek.ImageFullActivitySingle"
+            android:exported="false" />
+        <activity
+            android:name=".Toleranslar.MainTolerance"
+            android:exported="false" />
+        <activity
+            android:name=".FotografCek.ImageFullActivity"
+            android:exported="false" />
+        <activity
+            android:name=".FotografCek.Galeri"
+            android:exported="false" />
+        <activity
+            android:name=".FotografCek.KameraVideo"
+            android:configChanges="orientation|keyboardHidden|keyboard"
+            android:exported="false"
+            android:screenOrientation="nosensor" />
+        <activity
+            android:name=".FotografCek.Kamera"
+            android:configChanges="orientation|keyboardHidden|keyboard"
+            android:exported="false"
+            android:screenOrientation="nosensor" />
+        <activity
+            android:name=".Main.LoginScreenGuncelleme"
+            android:exported="false" />
+        <activity
+            android:name=".Main.BakimActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Main.LoginScreenKayit"
+            android:exported="false" />
+        <activity
+            android:name=".Main.LoginScreen"
+            android:exported="false" />
+        <activity
+            android:name=".Yemeklistesi.YemekActivity"
+            android:exported="false" />
+        <activity
+            android:name=".FotografCek.MainCamera"
+            android:exported="false" />
+        <activity
+            android:name=".Main.MainActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MainActivity" />
+        <activity
+            android:name=".KaynakMuhendisligi.Kronometre.kronometre"
+            android:exported="false" />
+        <activity
+            android:name=".FotografCek.FotografCek"
+            android:exported="false" />
+        <activity
+            android:name=".KaynakMuhendisligi.IsiGirdisiHesapla.isiGirdisiHesapla"
+            android:exported="false" />
+        <activity
+            android:name=".KaynakMuhendisligi.IsiGirdisiHesapla.kayMuhUyg"
+            android:exported="false" />
+        <activity
+            android:name=".FotografCek.GalleryActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Main.SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

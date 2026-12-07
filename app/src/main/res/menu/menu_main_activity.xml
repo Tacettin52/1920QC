@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <item
+        android:id="@+id/update_my_information"
+        android:title="Bilgilerimi güncelle"
+         />
+    <item
+        android:id="@+id/yardim"
+        android:title="Yardım"
+         />
+
+    <item android:title="Profil">
+        <menu>
+            <item
+                android:id="@+id/cikis"
+                android:icon="@drawable/exit_to_app"
+                android:title="Çıkış" />
+            <!-- Play Store: hesap açılabilen uygulamalarda uygulama içinden hesap silme zorunlu. -->
+            <item
+                android:id="@+id/hesap_sil"
+                android:icon="@drawable/delete_folder_black"
+                android:title="Hesabımı sil" />
+        </menu>
+    </item>
+
+</menu>

@@ -1,0 +1,71 @@
+plugins {
+    id 'com.android.application'
+    id 'kotlin-android'
+}
+
+android {
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.adnanturkyilmaz.myapplication"
+        minSdk 28
+        targetSdk 35
+        versionCode 3
+        versionName "2.13" //Versiyonu buradan arttırabiliriz. Telefon ekranında görülür.
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        // Google Sheets API anahtarı koda yazılmıyor; local.properties içindeki
+        // SHEETS_API_KEY satırından okunuyor (local.properties git'e gönderilmez).
+        def localProps = new Properties()
+        def localPropsFile = rootProject.file('local.properties')
+        if (localPropsFile.exists()) localPropsFile.withInputStream { localProps.load(it) }
+        buildConfigField "String", "SHEETS_API_KEY", "\"${localProps.getProperty('SHEETS_API_KEY', '')}\""
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+    namespace 'com.adnanturkyilmaz.myapplication'
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.7.0'
+    implementation 'androidx.appcompat:appcompat:1.4.2'
+    implementation 'com.google.android.material:material:1.6.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.recyclerview:recyclerview-selection:1.1.0'
+    implementation 'de.hdodenhof:circleimageview:3.1.0'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.3'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
+    implementation ("androidx.concurrent:concurrent-futures-ktx:1.1.0")
+    implementation ("androidx.lifecycle:lifecycle-runtime-ktx:2.5.1")
+
+    def camerax_version = "1.1.0"
+    implementation "androidx.camera:camera-core:$camerax_version"
+    implementation "androidx.camera:camera-camera2:$camerax_version"
+    implementation "androidx.camera:camera-view:$camerax_version"
+    implementation "androidx.camera:camera-lifecycle:$camerax_version"
+    implementation "androidx.camera:camera-video:${camerax_version}"
+    implementation "androidx.camera:camera-extensions:${camerax_version}"
+
+    implementation 'com.github.bumptech.glide:glide:4.12.0'
+
+    //Yemek menüsü için kullanılacak kütüphane
+    implementation 'com.android.volley:volley:1.2.1'
+}

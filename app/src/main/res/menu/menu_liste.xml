@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/isim_degistir"
+        android:title="İsim Değiştir" />
+    <item
+        android:id="@+id/sil"
+        android:icon="@drawable/delete_folder_white"
+        android:title="Sil"
+        app:showAsAction="never" />
+</menu>

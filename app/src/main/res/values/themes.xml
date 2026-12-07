@@ -1,0 +1,36 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.1920QC" parent="Theme.AppCompat.DayNight.DarkActionBar">
+        <!-- Default olarak paretn böyleydi: parent="Theme.MaterialComponents.DayNight.DarkActionBar" bu şekilde Action Bar'ın rengi ne olursa butonlar da o renkte olur -->
+        <!-- parent="Theme.AppCompat.DayNight.DarkActionBar" bu şekilde temamın buton rengini değiştirebilirim. -->
+        <!-- parent="Theme.AppCompat.DayNight.NoActionBar" bu şekilde yaparsak direk action barı kaldırabiliriz. -->
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/purple_500</item>
+        <item name="colorPrimaryVariant">@color/purple_700</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/teal_200</item>
+        <item name="colorSecondaryVariant">@color/teal_700</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor" tools:targetApi="l">#9D9AA5</item>
+        <!-- Customize your theme here. -->
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        <!-- targetSdk 35 ile Android 15'te zorunlu "kenardan kenara" görünüm, ekranların
+             durum/gezinme çubuğunun altına kaymasına yol açar; şimdilik devre dışı. -->
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
+    </style>
+
+    <!-- MainActivity application theme. -->
+    <style name="Theme.MainActivity" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor" tools:targetApi="l">#9D9AA5</item>
+        <!-- Customize your theme here. -->
+        <item name="windowNoTitle">false</item>
+        <item name="windowActionBar">true</item>
+        <!-- targetSdk 35 ile Android 15'te zorunlu "kenardan kenara" görünüm, ekranların
+             durum/gezinme çubuğunun altına kaymasına yol açar; şimdilik devre dışı. -->
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
+    </style>
+</resources>

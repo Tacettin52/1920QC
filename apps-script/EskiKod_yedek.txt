@@ -1,0 +1,47 @@
+// UsersDataBase projesinin 07.12.2026 öncesi kodu (yedek). Geri dönmek gerekirse bu kod yapıştırılabilir.
+var ss=SpreadsheetApp.openByUrl("https://docs.google.com/spreadsheets/d/1bZuycjQRKGPRJyf4agMMUSl5qeqIAiSAIovyvBDr2ZY/edit#gid=0")
+var sheet = ss.getSheetByName("Users");
+
+//Yazdırma fonksiyonu için kodlar aşağıdaki gibi
+function doPost(e){
+  var date=new Date();
+  var id="items"+sheet.getLastRow();
+  var itemuserMAC = e.parameter.userMAC;
+  var itemuserName = e.parameter.userName;
+  var itemuserSurname = e.parameter.userSurname;
+  var itemuserKullaniciadi = e.parameter.userKullaniciadi;
+  var itemuserPassword = e.parameter.userPassword;
+  var itemuser1920username = e.parameter.user1920username;
+  var itemuser1920password = e.parameter.user1920password;
+  var itemuserBirthday = e.parameter.userBirthday;
+  var itemuserStatus = e.parameter.userStatus;
+  
+sheet.appendRow([date,id,itemuserMAC,itemuserName,itemuserSurname,itemuserKullaniciadi,itemuserPassword,itemuser1920username,itemuser1920password,itemuserBirthday,itemuserStatus]);
+return ContentSevice.createTextOutput("Success").setMimeType(ContentService.MimeType.TEXT);
+}
+
+//Okuma fonksiyonu için kodlar aşağıdaki gibi
+function doGet(e){
+  var records={};
+  var rows = sheet.getRange(2,1,sheet.getLastRow()-1,sheet.getLastColumn()).getValues();
+      data = [];
+  for (var r = 0, l = rows.length; r<l; r++){
+      var row = rows[r], record = {};
+      record['itemuserMAC'] = row[2];
+      record['itemuserName'] = row[3];
+      record['itemuserSurname'] = row[4];
+      record['itemuserKullaniciadi'] = row[5];
+      record['itemuserPassword'] = row[6];
+      record['itemuser1920username'] = row[7];
+      record['itemuser1920password'] = row[8];      
+      record['itemuserBirthday'] = row[9];
+      record['itemuserStatus'] = row[10];
+      record['itemuserPhotoNick'] = row[11];
+      
+      data.push(record);
+  }
+  records.items = data;
+  //Logger.log(records);
+  var result=JSON.stringify(records);
+  return ContentService.createTextOutput(result).setMimeType(ContentService.MimeType.JSON);
+}
